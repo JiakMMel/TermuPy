@@ -1,1 +1,1 @@
-A simple C/C++ IDE backed on Termux
+A Python editor for Android powered by Termux

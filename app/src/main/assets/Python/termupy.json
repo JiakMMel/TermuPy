@@ -1,0 +1,7 @@
+{
+  "buildCmd": "python -m compileall -q \"$p\"",
+  "compileCmd": "python -m py_compile \"$d/$f\"",
+  "runCmd": "python \"$d/$f\"",
+  "outputDir": "build",
+  "opens": ["main.py"]
+}

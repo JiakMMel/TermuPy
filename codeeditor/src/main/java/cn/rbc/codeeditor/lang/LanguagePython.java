@@ -1,68 +1,54 @@
-/*
- * Copyright (c) 2011 Tah Wei Hoon.
- * All rights reserved. This program and the accompanying materials
- * are made available under the terms of the Apache License Version 2.0,
- * with full text available at http://www.apache.org/licenses/LICENSE-2.0.html
- *
- * This software is provided "as is". Use at your own risk.
- */
 package cn.rbc.codeeditor.lang;
 
-/**
- * Singleton class containing the symbols and operators of the Python language
- */
-public class LanguagePython extends LanguageCFamily{
-	private static LanguageCFamily _theOne = null;
-	
-	private final static String[] keywords = {
-		"and", "assert", "break", "class", "continue", "def", "del",
-		"elif", "else", "except", "exec", "finally", "for", "from",
-		"global", "if", "import", "in", "is", "lambda", "not", "or",
-		"pass", "print", "raise", "return", "try", "while", "with",
-		"yield", "True", "False", "None"
-		};
-	
-	private final static char[] operators = {
-		'(', ')', '{', '}', '.', ',', ';', '=', '+', '-',
-		'/', '*', '&', '!', '|', ':', '[', ']', '<', '>',
-		'~', '%', '^'
-	}; // no ternary operator ? :
+import cn.rbc.codeeditor.util.CharSeqReader;
+import cn.rbc.codeeditor.util.Lexer;
 
+/** Python syntax definition used by the lightweight editor lexer. */
+public final class LanguagePython extends Language {
+    private static LanguagePython instance;
 
-	@Override
-	public boolean isWordStart(char c){
-		return (c == '@');
-	}
-	
-	@Override
-	public boolean isLineAStart(char c){
-		return false;
-	}
-	
-	@Override
-	public boolean isLineBStart(char c){
-		return (c == '#');
-	}
+    private static final String[] KEYWORDS = {
+        "False", "None", "True", "and", "as", "assert", "async", "await",
+        "break", "class", "continue", "def", "del", "elif", "else", "except",
+        "finally", "for", "from", "global", "if", "import", "in", "is",
+        "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try",
+        "while", "with", "yield"
+    };
+    private static final java.util.Set<String> KEYWORD_SET = new java.util.HashSet<String>(java.util.Arrays.asList(KEYWORDS));
 
-	@Override
-	public boolean isLineStart(char c0, char c1){
-		return false;
-	}
+    private static final String[] BUILTINS = {
+        "__import__", "abs", "all", "any", "ascii", "bin", "bool", "breakpoint",
+        "bytearray", "bytes", "callable", "chr", "classmethod", "compile", "complex",
+        "delattr", "dict", "dir", "divmod", "enumerate", "eval", "exec", "filter",
+        "float", "format", "frozenset", "getattr", "globals", "hasattr", "hash",
+        "help", "hex", "id", "input", "int", "isinstance", "issubclass", "iter",
+        "len", "list", "locals", "map", "max", "memoryview", "min", "next", "object",
+        "oct", "open", "ord", "pow", "print", "property", "range", "repr", "reversed",
+        "round", "set", "setattr", "slice", "sorted", "staticmethod", "str", "sum",
+        "super", "tuple", "type", "vars", "zip"
+    };
 
-	@Override
-	public boolean isMultilineStartDelimiter(char c0, char c1){
-		return false;
-	}
-	
-	public static LanguageCFamily getCharacterEncodings(){
-		if(_theOne == null){
-			_theOne = new LanguagePython();
-		}
-		return _theOne;
-	}
-	
-	private LanguagePython(){
-		super.registerKeywords(keywords);
-		super.replaceOperators(operators);
-	}
+    public static LanguagePython getInstance() {
+        if (instance == null) instance = new LanguagePython();
+        return instance;
+    }
+
+    static boolean isPythonKeyword(String word) { return KEYWORD_SET.contains(word); }
+
+    private LanguagePython() {
+        setKeywords(KEYWORDS);
+        setOperators(new char[]{'(', ')', '{', '}', '.', ',', ':', '=', '+', '-', '/', '*',
+            '&', '!', '|', '[', ']', '<', '>', '~', '%', '^', '@'});
+        addNames(BUILTINS);
+    }
+
+    @Override public Lexer newLexer(CharSeqReader reader) {
+        return new PythonLexer(reader);
+    }
+
+    @Override public boolean isProgLang() { return true; }
+    @Override public boolean isLineAStart(char c) { return false; }
+    @Override public boolean isLineBStart(char c) { return c == '#'; }
+    @Override public boolean isLineStart(char c0, char c1) { return false; }
+    @Override public boolean isMultilineStartDelimiter(char c0, char c1) { return false; }
 }

@@ -10,7 +10,6 @@
     <item type="id" name="rename"/>
 	<item type="id" name="newfile"/>
 	<item type="id" name="newprj"/>
-	<item type="id" name="debug"/>
 	<item type="id" name="build"/>
 	<item type="id" name="compile"/>
 	<item type="id" name="exstorage"/>

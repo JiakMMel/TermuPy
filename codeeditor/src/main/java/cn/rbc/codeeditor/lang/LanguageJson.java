@@ -1,6 +1,5 @@
 package cn.rbc.codeeditor.lang;
 import cn.rbc.codeeditor.util.*;
-import cn.rbc.codeeditor.lang.c.*;
 import java.util.*;
 
 public class LanguageJson extends Language
@@ -32,7 +31,7 @@ public class LanguageJson extends Language
     @Override
     public Lexer newLexer(CharSeqReader reader) {
         if (lx==null) {
-            CppLexer cx = new CppLexer(reader);
+            SharedLexer cx = new SharedLexer(reader);
             lx = cx;
             int l = keywords.length;
             Set<String> keys = new HashSet<>();

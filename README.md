@@ -1,45 +1,23 @@
-# TermuC
+# TermuPy
 
-[![release](https://img.shields.io/github/release/RainbowC0/TermuC.svg)](https://github.com/RainbowC0/TermuC/releases/) [![license](https://img.shields.io/github/license/RainbowC0/TermuC.svg)](https://github.com/RainbowC0/TermuC/blob/master/LICENSE.md) ![CI](https://github.com/RainbowC0/TermuC/actions/workflows/build-debug.yml/badge.svg?event=push)
-
-[中文 README](./README_zh.md)
-
-TermuC is a simple C/C++ IDE backed on Termux. Based on [MrIkso/CodeEditor](//github.com/MrIkso/CodeEditor)
-
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-    alt="Get it on F-Droid"
-    height="80">](https://f-droid.org/packages/cn.rbc.termuc)
-
-## Download
-
-- Artifacts in [Github Actions](//github.com/RainbowC0/TermuC/actions)
-- [F-Droid](//f-droid.org/packages/cn.rbc.termuc)
-
-## Screenshot
-
-![1](fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg)
-
-## Technology
-
-This app uses `com.termux.RUN_COMMAND` to call Termux to run command, and run `clangd` language server with `netcat`, which builds an insistent I/O channel, offering functions as diagnosing and compilation.
+TermuPy is a Python code editor for Android that uses Termux to run Python projects. It is adapted from [RainbowC0/TermuC](https://github.com/RainbowC0/TermuC) and keeps its Android editor, file browser, completion panel, and Termux command integration.
 
 ## Features
 
-- [x] Highlighting
-- [x] Autocompletion
-- [x] Formatting
-- [x] Diagnosing
-- [x] Compile flags
-- [x] Dark mode
-- [x] Debugging
-- [x] Project management
-- [x] Code action
-- [x] Semantic highlighting
-- [x] Goto definition
-- [x] Symbol renaming
-- [ ] Workspace
+- Python syntax highlighting for `.py` and `.pyw` files
+- Python language server support through `python-lsp-server` (`pylsp`)
+- Completion, diagnostics, formatting, go to definition, rename, and code actions provided by the language server
+- Run Python files and project templates through Termux
+- Project and file browser with Python file icons
 
-## Wiki
+## Requirements
 
-- [*Setup* (Critical)](//github.com/RainbowC0/TermuC/wiki/Setup)
-- [Usage](//github.com/RainbowC0/TermuC/wiki/Usage)
+- Android
+- Termux installed from a supported source
+- Python and `python-lsp-server` installed in Termux
+
+Use the app's **Initialize Termux** action to grant the required Termux permissions and install Python plus `python-lsp-server`. If you install Termux from a different source than the app, Android may reject the command permission until both apps use a compatible signing source.
+
+## License and credits
+
+TermuPy is based on TermuC by RainbowC0 and retains the upstream license and notices in `LICENSE.md`. The embedded CodeEditor library retains its original copyright and Apache 2.0 notices.

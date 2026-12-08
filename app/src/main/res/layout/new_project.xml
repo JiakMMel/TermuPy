@@ -30,16 +30,4 @@
         android:entries="@array/templates"
         android:id="@+id/prj_temp"/>
 
-	<CheckBox
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:text="@string/with_clangd"
-        android:id="@+id/prj_cld"/>
-
-	<CheckBox
-		android:layout_width="wrap_content"
-		android:layout_height="wrap_content"
-		android:text="@string/with_format"
-        android:id="@+id/prj_fmt"/>
-
 </LinearLayout>
