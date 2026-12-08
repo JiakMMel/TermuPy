@@ -1,5 +1,3 @@
-• Implement textDocument/rename
-• Support Java/Javascript/JSON syntax highlighting
-• Support Tab navigation as an option
-• Support custom symbol bar
-• Fix bugs for word-wrap, line-marks and file-saving
+• Added Python-focused syntax highlighting and project templates
+• Added Python language-server integration through python-lsp-server
+• Added Termux-based Python run and setup actions

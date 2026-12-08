@@ -1,6 +1,6 @@
 # TermuPy
 
-TermuPy 是一款适用于 Android 的 Python 代码编辑器，使用 Termux 运行 Python 文件和项目。项目基于 [RainbowC0/TermuC](https://github.com/RainbowC0/TermuC) 改编，保留了 Android 编辑器、文件浏览器、补全面板和 Termux 命令集成。
+TermuPy 是一款适用于 Android 的 Python 代码编辑器，使用 Termux 运行 Python 文件和项目，并包含代码编辑器、文件浏览器、补全面板和 Termux 命令集成。
 
 ## 功能
 
@@ -19,4 +19,4 @@ TermuPy 是一款适用于 Android 的 Python 代码编辑器，使用 Termux �
 
 ## 许可与致谢
 
-TermuPy 基于 RainbowC0 的 TermuC，并保留 `LICENSE.md` 中的上游许可和声明。内嵌的 CodeEditor 库保留其原始版权和 Apache 2.0 声明。
+本项目保留 `LICENSE.md` 中的原始版权声明和适用许可。内嵌的 CodeEditor 库保留其原始版权和 Apache 2.0 声明。

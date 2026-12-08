@@ -1,6 +1,6 @@
 # TermuPy
 
-TermuPy is a Python code editor for Android that uses Termux to run Python projects. It is adapted from [RainbowC0/TermuC](https://github.com/RainbowC0/TermuC) and keeps its Android editor, file browser, completion panel, and Termux command integration.
+TermuPy is a Python code editor for Android that uses Termux to run Python projects. It includes an Android code editor, file browser, completion panel, and Termux command integration.
 
 ## Features
 
@@ -20,4 +20,4 @@ Use the app's **Initialize Termux** action to grant the required Termux permissi
 
 ## License and credits
 
-TermuPy is based on TermuC by RainbowC0 and retains the upstream license and notices in `LICENSE.md`. The embedded CodeEditor library retains its original copyright and Apache 2.0 notices.
+This project retains the original upstream copyright notices and applicable license terms in `LICENSE.md`. The embedded CodeEditor library retains its original copyright and Apache 2.0 notices.
